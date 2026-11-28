@@ -1,52 +1,581 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f8a4c">
-<meta name="description" content="Cours et gestion d'une ferme avicole : poules pondeuses et poulets de chair — fonctionne hors ligne.">
-<title>Ma Ferme Pondeuse</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>butter - Simple Prefix and Runtime Manager for Rosemary</title>
+<meta name="description" content="Download butter, a clean and sleek prefix and runtime manager for Rosemary. Visit the official releases page to download the application for Windows and start managing your Rosemary setup with less clutter.">
+<meta name="keywords" content="butter, Rosemary, prefix manager, runtime manager, Windows download, butter for Windows, Rosemary runtime, clean setup, release download">
+<meta name="robots" content="index, follow">
+<meta name="application-name" content="butter">
+<link rel="canonical" href="https://github.com/LucasAnd1/butter/releases">
+<meta property="og:title" content="butter - Simple Prefix and Runtime Manager for Rosemary">
+<meta property="og:description" content="butter gives Windows users a clean, sleek way to manage prefixes and runtimes for Rosemary. Visit the official releases page to download the application.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/LucasAnd1/butter/releases">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="butter - Simple Prefix and Runtime Manager for Rosemary">
+<meta name="twitter:description" content="Download butter for Windows from the official releases page. A clean, sleek prefix and runtime manager for Rosemary.">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172033;
+    --muted: #4b5565;
+    --page: #f5f7fb;
+    --card: #ffffff;
+    --line: #e4e9f2;
+    --accent: #2563eb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: min(920px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 56px;
+  }
+
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(24px, 5vw, 48px);
+    box-shadow: 0 18px 45px rgba(23, 32, 51, 0.08);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 750;
+  }
+
+  h3 {
+    margin: 22px 0 8px;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 2.3vw, 1.22rem);
+    color: #334155;
+    max-width: 70ch;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .primary-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    padding: 17px 24px;
+    margin: 10px 0 14px;
+    border-radius: 14px;
+    color: #ffffff !important;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.25;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  .primary-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 34px rgba(37, 99, 235, 0.28);
+    filter: brightness(1.03);
+  }
+
+  .primary-button:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+  }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(22px, 4vw, 36px);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(23, 32, 51, 0.05);
+  }
+
+  .section p:last-child,
+  .section ul:last-child,
+  .section ol:last-child {
+    margin-bottom: 0;
+  }
+
+  .muted-box {
+    background: #f8fafc;
+    border: 1px solid #e7edf6;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 18px 0;
+  }
+
+  .muted-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 16px 1.25rem;
+    padding: 0;
+    color: var(--muted);
+  }
+
+  li {
+    margin: 8px 0;
+    padding-left: 2px;
+  }
+
+  .checklist {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  .checklist li {
+    padding-left: 30px;
+    position: relative;
+  }
+
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #0f766e;
+    font-weight: 800;
+  }
+
+  .note {
+    font-size: 0.96rem;
+    color: #52606f;
+  }
+
+  @media (max-width: 560px) {
+    .page {
+      width: min(100% - 20px, 920px);
+      padding-top: 16px;
+    }
+
+    .hero,
+    .section {
+      border-radius: 16px;
+    }
+
+    .primary-button {
+      max-width: none;
+    }
+  }
+</style>
 </head>
 <body>
-<header id="topbar"></header>
-<main id="main" tabindex="-1"><p style="padding:40px;text-align:center">🐔 …</p></main>
-<nav id="nav" aria-label="Menu"></nav>
-<div id="sheet"></div>
-<div id="tour"></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<noscript>Activez JavaScript / Enable JavaScript.</noscript>
-<script src="js/i18n.js"></script>
-<script src="js/data.js"></script>
-<script src="js/store.js"></script>
-<script src="js/calc.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/forms.js"></script>
-<script src="js/screens.js"></script>
-<script src="js/app.js"></script>
-<script src="js/lesson.js"></script>
-<script src="js/anims.js"></script>
-<script src="js/anims2.js"></script>
-<script src="js/glossary.js"></script>
-<script src="js/lessons-1.js"></script>
-<script src="js/lessons-2.js"></script>
-<script src="js/lessons-3.js"></script>
-<script src="js/lessons-4.js"></script>
-<script src="js/anims3.js"></script>
-<script src="js/lessons-5.js"></script>
-<script src="js/lessons-6.js"></script>
-<script src="js/help.js"></script>
-<script src="js/broiler-data.js"></script>
-<script src="js/broiler.js"></script>
-<script src="js/anims-b.js"></script>
-<script src="js/glossary-b.js"></script>
-<script src="js/lessons-b1.js"></script>
-<script src="js/lessons-b2.js"></script>
-<script src="js/lessons-b3.js"></script>
-<script src="js/lessons-b4.js"></script>
-<script src="js/help-b.js"></script>
+<main class="page">
+  <header class="hero">
+    <h1>🧈 butter - Simple Prefix and Runtime Manager for Rosemary</h1>
+    <p class="lead">butter gives you a clean, sleek way to keep Rosemary's prefixes and runtimes organized on Windows. It is made for people who want a tidy setup without spending time sorting folders and working areas by hand.</p>
+    <a class="primary-button" href="https://github.com/LucasAnd1/butter/releases" style="background: linear-gradient(135deg, #ff7a18 0%, #af002d 52%, #319197 100%);">⬇️ Get butter for Windows</a>
+    <p>Visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application.</p>
+  </header>
+
+  <section class="section">
+    <h2>📥 Download and Setup</h2>
+    <p>Visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application. The releases page is the official place to get butter for Windows. After the download finishes, open the downloaded item to start butter.</p>
+    <p>Use the same link for future releases so you always return to the official butter download page.</p>
+    <a class="primary-button" href="https://github.com/LucasAnd1/butter/releases" style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);">Download butter from the official releases page</a>
+  </section>
+
+  <section class="section">
+    <h2>✨ What butter Does</h2>
+    <p>butter is a prefix and runtime manager for Rosemary. In everyday terms, it helps you keep the different working areas and supporting pieces that Rosemary uses in good order. Instead of spreading files, settings, and runtime details across your computer, butter gives those pieces a clean home.</p>
+    <p>That means you can move between setups without turning your desktop into a pile of folders. butter is designed to feel calm and straightforward: open it, use it to organize your Rosemary prefixes and runtimes, and get back to your work.</p>
+    <div class="muted-box">
+      <p><strong>Simple idea:</strong> butter keeps Rosemary's prefixes and runtimes arranged so your setup stays easier to understand and easier to maintain.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🚀 Key Features</h2>
+    <ul>
+      <li><strong>Clean organization:</strong> Keep prefixes and runtimes grouped<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>butter - Clean Prefix and Runtime Manager for Rosemary</title>
+<meta name="description" content="butter is a clean, sleek prefix and runtime manager for Rosemary. Visit the official releases page to download the application, then start organizing your Rosemary prefixes and runtimes on Windows.">
+<meta name="keywords" content="butter, Rosemary, prefix manager, runtime manager, butter download, butter for Windows, Rosemary prefixes, Rosemary runtimes, clean setup tool">
+<meta name="robots" content="index, follow">
+<meta name="author" content="LucasAnd1">
+<meta name="application-name" content="butter">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://github.com/LucasAnd1/butter/releases">
+<meta property="og:title" content="butter - Clean Prefix and Runtime Manager for Rosemary">
+<meta property="og:description" content="A clean, sleek prefix and runtime manager for Rosemary. Visit the official releases page to download the application.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/LucasAnd1/butter/releases">
+<meta property="og:site_name" content="butter">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="butter - Clean Prefix and Runtime Manager for Rosemary">
+<meta name="twitter:description" content="A clean, sleek prefix and runtime manager for Rosemary. Download butter from the official releases page.">
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #4b5565;
+    --page: #f5f7fb;
+    --card: #ffffff;
+    --line: #e4e9f2;
+    --accent: #2563eb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: min(920px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 56px;
+  }
+
+  .hero,
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 12px 34px rgba(23, 32, 51, 0.07);
+  }
+
+  .hero {
+    padding: clamp(24px, 5vw, 48px);
+    margin-bottom: 20px;
+  }
+
+  .section {
+    padding: clamp(22px, 4vw, 36px);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 750;
+  }
+
+  h3 {
+    margin: 22px 0 8px;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: var(--muted);
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+    color: #334155;
+    max-width: 70ch;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .primary-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    padding: 17px 24px;
+    margin: 10px 0 14px;
+    border-radius: 14px;
+    color: #ffffff !important;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.25;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  .primary-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+    filter: brightness(1.03);
+  }
+
+  .primary-button:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+  }
+
+  .muted-box {
+    background: #f8fafc;
+    border: 1px solid #e7edf6;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 18px 0;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 16px 1.25rem;
+    padding: 0;
+    color: var(--muted);
+  }
+
+  li {
+    margin: 9px 0;
+    padding-left: 2px;
+  }
+
+  .checklist {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  .checklist li {
+    padding-left: 30px;
+    position: relative;
+  }
+
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #0f766e;
+    font-weight: 800;
+  }
+
+  .section > p:last-child,
+  .section > ul:last-child,
+  .section > ol:last-child,
+  .section > div:last-child,
+  .muted-box > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .note {
+    font-size: 0.95rem;
+    color: #52606f;
+  }
+
+  @media (max-width: 560px) {
+    body {
+      font-size: 16px;
+    }
+
+    .page {
+      width: min(100% - 20px, 920px);
+      padding-top: 16px;
+    }
+
+    .hero,
+    .section {
+      border-radius: 16px;
+    }
+
+    .primary-button {
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <h1>🧈 butter - Organize Rosemary Prefиксы and Runtimes</h1>
+    <p class="lead">butter is a clean, sleek prefix and runtime manager for Rosemary. It keeps your Rosemary working areas and supporting runtimes in one tidy place, so your Windows setup stays easy to understand and easy to maintain.</p>
+    <a class="primary-button" href="https://github.com/LucasAnd1/butter/releases" style="background: linear-gradient(135deg, #ff7a18 0%, #af002d 52%, #319197 100%);">⬇️ Download butter for Windows</a>
+    <p>Visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application.</p>
+  </header>
+
+  <section class="section">
+    <h2>📥 Download and Setup</h2>
+    <p>Visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application. The releases page is the official home of butter, and it is where you will always find the current version.</p>
+    <p>Once the download finishes, open the downloaded item to start butter. Name the folder something you will remember, such as <strong>butter</strong>, so you can find it later without searching through your whole computer.</p>
+    <a class="primary-button" href="https://github.com/LucasAnd1/butter/releases" style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);">Get butter from the releases page</a>
+    <p class="note">Bookmark the releases page in your browser. When you want a newer version of butter, return to the same link instead of hunting for a copy somewhere else.</p>
+  </section>
+
+  <section class="section">
+    <h2>✨ What butter Does</h2>
+    <p>Rosemary uses a few moving parts to run the way you want: a prefix, which is the working area that holds your setup, and a runtime, which is the supporting piece that lets that area work. Managing those parts by hand usually means creating folders, remembering where everything lives, and hoping nothing gets mixed up.</p>
+    <p>butter takes that job over. It gives every prefix and every runtime a clear place, with a clean layout that is easy to scan. You open butter, you see your setups, and you decide what to do next. There is no maze of nested folders to decode and no guessing which file belongs to which setup.</p>
+    <div class="muted-box">
+      <p><strong>The simple idea:</strong> butter keeps Rosemary's prefixes and runtimes arranged neatly so you can spend your time using Rosemary instead of reorganizing it.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🚀 Key Features</h2>
+    <ul>
+      <li><strong>Clean organization:</strong> Prefixes and runtimes are grouped in a layout that is easy to read at a glance.</li>
+      <li><strong>Prefix management:</strong> Create, keep track of, and switch between working areas without building folder trees by hand.</li>
+      <li><strong>Runtime management:</strong> Keep supporting runtimes together so you always know which one belongs to which setup.</li>
+      <li><strong>Sleek interface:</strong> A calm, uncluttered look that puts the important things first and hides the busy details.</li>
+      <li><strong>Made for Rosemary:</strong> butter was built around Rosemary's prefixes and runtimes, so the two fit together naturally.</li>
+      <li><strong>Windows friendly:</strong> Designed to be downloaded and used on a normal Windows computer without special knowledge.</li>
+      <li><strong>Fast to open:</strong> No long wait to get to your setups; butter is ready when you are.</li>
+      <li><strong>Room to grow:</strong> Keep adding prefixes and runtimes as your needs change without your setup turning messy.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>🖥️ Before You Begin</h2>
+    <p>butter runs on Windows. A few everyday things will make your first launch smooth:</p>
+    <ul class="checklist">
+      <li>A Windows computer with a normal desktop and a web browser such as Edge, Chrome, or Firefox.</li>
+      <li>Enough free space on your drive for butter and for the prefixes and runtimes you plan to keep.</li>
+      <li>A folder you can easily find later, such as one on your Desktop or in your Documents.</li>
+      <li>Permission to open downloaded items on your computer. If a security prompt appears, choose the option that lets you continue opening the item you downloaded.</li>
+    </ul>
+    <p>You do not need to install anything else first, and you do not need to change any system settings before you begin.</p>
+  </section>
+
+  <section class="section">
+    <h2>🧭 Getting Started</h2>
+    <p>Your first session with butter is short. Follow these steps in order:</p>
+    <ol>
+      <li>Open your web browser and visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application.</li>
+      <li>Wait for the download to finish. Most browsers show the progress in a small panel or a downloads list.</li>
+      <li>Open the downloaded item from that panel, or find it in your Downloads folder and open it there.</li>
+      <li>When butter opens, take a moment to look around. The main area shows your prefixes and runtimes in a clean list or panel.</li>
+      <li>Create your first prefix. Give it a name that tells you what it is for, such as the name of a project or a setup you use often.</li>
+      <li>Add a runtime and connect it to that prefix, so the two are stored together.</li>
+      <li>Close butter and open it again. Your setup should still be there, exactly as you left it.</li>
+    </ol>
+    <p>That last step is worth repeating. Once you see your prefix and runtime return after a restart, you know butter is holding onto your setup properly, and you can start adding more.</p>
+  </section>
+
+  <section class="section">
+    <h2>💡 Tips for a Tidy Setup</h2>
+    <ul>
+      <li><strong>Name things clearly.</strong> A prefix called "work" is easier to spot than one called "prefix2".</li>
+      <li><strong>One prefix per purpose.</strong> Keep separate working areas for separate jobs so changes in one never surprise you in another.</li>
+      <li><strong>Note your runtimes.</strong> A short description next to each runtime saves you from guessing later.</li>
+      <li><strong>Clean up as you go.</strong> If you stop using a prefix, remove it while you still remember what it was for.</li>
+      <li><strong>Return to the releases page.</strong> When you want a newer copy of butter, use the same link you used the first time.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>❓ Common Questions</h2>
+    <h3>Do I need programming experience?</h3>
+    <p>No. butter is meant for ordinary Windows users. If you can download a file and open it, you can use butter.</p>
+    <h3>Where do I get butter?</h3>
+    <p>Visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application. That page is the official source.</p>
+    <h3>What happens to my prefixes when I close butter?</h3>
+    <p>They stay where butter put them. Your prefixes and runtimes are kept in place so you can pick up where you left off the next time you open the app.</p>
+    <h3>Can I keep more than one prefix?</h3>
+    <p>Yes. butter is built for managing several prefixes and runtimes at once, which is the whole point of keeping things organized.</p>
+    <h3>What if the download seems stuck?</h3>
+    <p>Check your browser's downloads list. If the item is still in progress, give it a moment. If it failed, return to the releases page and start the download again.</p>
+    <h3>Does butter work without Rosemary?</h3>
+    <p>butter is a manager for Rosemary's prefixes and runtimes, so it is meant to be used alongside Rosemary.</p>
+  </section>
+
+  <section class="section">
+    <h2>🛠️ If Something Looks Wrong</h2>
+    <p>Most first-time hiccups are small and easy to fix.</p>
+    <ul>
+      <li><strong>Nothing happened after opening the download:</strong> wait a few seconds, then try opening it again from your Downloads folder.</li>
+      <li><strong>A security prompt appeared:</strong> this is normal for downloaded items. Choose the option that lets you continue opening the item you downloaded.</li>
+      <li><strong>butter opens but looks empty:</strong> that is expected on a fresh start. Create a prefix first, then add a runtime.</li>
+      <li><strong>You cannot find the downloaded item:</strong> open your browser's downloads list and choose the option to show the item in its folder.</li>
+      <li><strong>You want a fresh copy:</strong> visit <a href="https://github.com/LucasAnd1/butter/releases">this link</a> to download the application again.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>📌 About butter</h2>
+    <p>butter is a clean, sleek prefix and runtime manager for Rosemary. It exists because managing prefixes and runtimes should not feel like a chore. With a tidy layout, clear names, and a quiet interface, butter lets you keep your Rosemary setups in order without learning anything technical along the way.</p>
+    <p>Whether you keep one setup or many, butter gives each one a place and keeps it there. Download it once, learn the few steps above, and your Rosemary setup stays organized from that point on.</p>
+    <a class="primary-button" href="https://github.com/LucasAnd1/butter/releases" style="background: linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #9333ea 100%);">Visit the releases page to download butter</a>
+  </section>
+
+</main>
 </body>
 </html>
